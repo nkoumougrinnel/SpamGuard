@@ -1,8 +1,9 @@
 package com.supptic.spamguard.data;
 
-import androidx.annotation.NonNull; 
+import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+
 import com.google.gson.JsonParser;
 import com.supptic.spamguard.model.Analyse;
 import com.supptic.spamguard.model.InfosModele; 
@@ -21,10 +22,10 @@ import retrofit2.Response;
 public class AnalyseRepository {
 private static AnalyseRepository instance;
 private final ApiService api = RetrofitClient.getApi();
-private final MutableLiveData<List<Analyse>> historique = new MutableLiveData<>(newArrayList<>());
+    private Object newArrayList;
+    private final MutableLiveData<List<Analyse>> historique = new MutableLiveData<>(new ArrayList<>());
 public static synchronized AnalyseRepository getInstance() { 
-    if (instance == null) 
-    instance = new AnalyseRepository(); 
+    if (instance == null)instance = new AnalyseRepository(); 
 return instance;
 }
 public LiveData<List<Analyse>> getHistorique() { 
@@ -34,8 +35,9 @@ public LiveData<List<Analyse>> getHistorique() {
 public void analyser(String texte, Rappel<ReponseAnalyse> rappel) { 
     executer(api.analyser(new RequeteAnalyse(texte)), resultat -> {
 if (resultat.etat == Resultat.Etat.SUCCES) {
-// Nouvelle liste (la plus récente en premier) pour que DiffUtil voie le changement List<Analyse> liste = new ArrayList<>(historique.getValue());
-liste.add(0, new Analyse(texte, resultat.donnees));
+// Nouvelle liste (la plus récente en premier) pour que DiffUtil voie le changement
+   List<Analyse> liste = new ArrayList<>(historique.getValue());
+    liste.add(0, new Analyse(texte, resultat.donnees));
 historique.setValue(liste);
 }
 rappel.surResultat(resultat); });

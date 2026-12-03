@@ -19,7 +19,7 @@ public LiveData<Resultat<ReponseAnalyse>> getAnalyse() {
     return analyse; 
 }
 public void analyser(String texte) { 
-    analyse.setV alue(Resultat.chargement()); 
+    analyse.setValue(Resultat.chargement());
     repository.analyser(texte, analyse::setValue);
 }
 // ----- Historique (HistoriqueActivity) -----
