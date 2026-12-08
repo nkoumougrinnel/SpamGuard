@@ -11,7 +11,7 @@ public class RetrofitClient {
      private static final String BASE_URL = "http://10.0.2.2:8000/";
 private static ApiService api;
 public static synchronized ApiService getApi() { 
-    if (api == null) 
+    if (api == null)
 {
     OkHttpClient client = new OkHttpClient.Builder() 
         .connectTimeout(10, TimeUnit.SECONDS) 
