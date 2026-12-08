@@ -101,7 +101,8 @@ public class MainActivity extends AppCompatActivity {
         barre.setProgressCompat(0, false); 
         barre.setProgressCompat(r.getConfiance(), true);
 
-        // Apparition : fondu + glissement, puis défilement jusqu'à la carte cardResultat.setVisibility(View.VISIBLE);
+        // Apparition : fondu + glissement, puis défilement jusqu'à la carte
+        cardResultat.setVisibility(View.VISIBLE);
         cardResultat.setAlpha(0f);
         cardResultat.setTranslationY(48f); cardResultat.animate().alpha(1f).translationY(0f).setDuration(350).start();
         NestedScrollView scroll = findViewById(R.id.scroll);
