@@ -23,5 +23,8 @@
             android:exported="false"
             android:parentActivityName=".ui.MainActivity" />
 
+            android:name=".ui.HistoriqueActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
     </application>
 </manifest>
