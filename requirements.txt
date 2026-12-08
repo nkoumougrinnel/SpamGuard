@@ -6,4 +6,4 @@ uvicorn[standard]>=0.29
 
 # dependances pour entrainer jupiter
 pip install ipykernel
-pip install numpy matplotlib
+ Pip install matplotlib numpy 
