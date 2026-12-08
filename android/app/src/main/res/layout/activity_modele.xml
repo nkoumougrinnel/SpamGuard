@@ -133,7 +133,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1" />
-
+        </LinearLayout>
             <!-- ===== Données ===== -->
             <TextView
             android:layout_width="wrap_content"
@@ -143,7 +143,6 @@
             android:layout_marginBottom="4dp"
             android:text="@string/section_donnees"
             android:textAppearance="@style/TextAppearance.SpamGuard.Section" />
-        </LinearLayout>
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
