@@ -1,5 +1,8 @@
 <resources>
     <string name="app_name">SpamGuard</string>
+    <string name="etat_verification">Vérifiation</string>
+    <string name="etat_en_ligne">Serveur en ligne</string>
+    <string name="etat_hors_ligne">Serveur hors ligne</string>
 
     <!-- Analyse -->
     <string name="accueil_titre">Ce SMS est-il une arnaque ?</string>
@@ -32,8 +35,8 @@ seconde.</string>
     <string name="historique_vide_message">Les messages que vous analysez apparaîtront
 ici.</string>
     <string name="pourcentage_format">%d %%</string>
-
-    !-- Modèle -->
+    
+    <!-- Modèle -->
     <string name="titre_modele">À propos du modèle</string>
     <string name="section_performances">Performances sur le jeu de test</string> <string name="section_donnees">Données d’entraînement</string>
     <string name="metrique_exactitude">Exactitude</string>

@@ -26,6 +26,7 @@ import com.google.android.material.textfield.TextInputLayout;
 import com.supptic.spamguard.R;
 import com.supptic.spamguard.model.ReponseAnalyse;
 import com.supptic.spamguard.viewmodel.AnalyseViewModel;
+import com.google.android.material.chip.Chip;
 
 public class MainActivity extends AppCompatActivity {
     private AnalyseViewModel viewModel; 
@@ -33,6 +34,7 @@ public class MainActivity extends AppCompatActivity {
     private MaterialButton btnAnalyser; 
     private LinearProgressIndicator progress; 
     private MaterialCardView cardResultat;
+    private Chip chipServeur;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -63,9 +65,24 @@ public class MainActivity extends AppCompatActivity {
     // Exemples 
     findViewById(R.id.chipArnaque).setOnClickListener(v -> tilMessage.getEditText().setText(R.string.texte_exemple_arnaque));
     findViewById(R.id.chipNormal).setOnClickListener(v -> tilMessage.getEditText().setText(R.string.texte_exemple_normal));
-    
+
+    chipServeur = findViewById(R.id.chipServeur);
     // ViewModel
     viewModel = new ViewModelProvider(this).get(AnalyseViewModel.class);
+        viewModel.getEtat().observe(this, resultat -> {
+            switch (resultat.etat){
+                case CHARGEMENT:
+                    mettreAJourPastille(R.string.etat_verification, R.color.on_primary_20);
+                    break;
+                case SUCCES:
+                    boolean ok = "ok".equals(resultat.donnees.getStatut());
+                    mettreAJourPastille(ok ? R.string.etat_en_ligne : R.string.etat_hors_ligne, ok ? R.color.safe : R.color.danger);
+                    break;
+                case ERREUR:
+                    mettreAJourPastille(R.string.etat_hors_ligne, R.color.danger);
+                    break;
+            }
+        });
     viewModel.getAnalyse().observe(this, resultat -> {switch (resultat.etat) {
 
     case CHARGEMENT:progress.setVisibility(View.VISIBLE);
@@ -136,7 +153,18 @@ public class MainActivity extends AppCompatActivity {
 
         if (imm != null && getCurrentFocus() != null) {
             imm.hideSoftInputFromWindow(getCurrentFocus().getWindowToken(), 0); }
-    } 
+    }
+
+    @Override
+    protected void onResume(){
+        super.onResume();
+        viewModel.verifierServeur();
+    }
+
+    private void mettreAJourPastille(int texteRes, int couleurRes){
+        chipServeur.setText(texteRes);
+        chipServeur.setChipBackgroundColor(ColorStateList.valueOf(ContextCompat.getColor(this, couleurRes)));
+    }
 }
 
         
