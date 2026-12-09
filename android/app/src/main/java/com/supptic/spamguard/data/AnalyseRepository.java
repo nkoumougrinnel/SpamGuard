@@ -63,7 +63,9 @@ public void onResponse(@NonNull Call<T> call, @NonNull Response<T> response) {
     if (response.isSuccessful()) { 
         rappel.surResultat(Resultat.succes(response.body()));
    }else{ 
-    rappel.surResultat(Resultat.erreur(messageErreur(response)));
+    String message = messageErreur(response);
+    Log.e(TAG, "HTTP " + response.code() + " : " + message);
+    rappel.surResultat(Resultat.erreur(message));
     } 
 }
 
@@ -74,7 +76,7 @@ String detail = nom + " : " + t.getMessage();
 
 Log.e(TAG, "Echec de l'appel réseau : " + detail, t);
 
-rappel.surResultat(Resultat.erreur("Serveur injoignable ("+ detail +"). Verifiez que l'API (uvicorn) est démaréee."));
+rappel.surResultat(Resultat.erreur("Serveur injoignable (" + detail + "). Vérifiez votre connexion Internet."));
 } });
 }
 private String messageErreur(Response<?> response) { try {
