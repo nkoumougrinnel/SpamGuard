@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">SpamGuard</string>
-    <string name="etat_verification">Vérifiation</string>
+    <string name="etat_verification">Vérification…</string>
     <string name="etat_en_ligne">Serveur en ligne</string>
     <string name="etat_hors_ligne">Serveur hors ligne</string>
 
